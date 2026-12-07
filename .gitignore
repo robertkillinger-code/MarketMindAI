@@ -1,0 +1,9 @@
+*
+!/.gitignore
+!/README.md
+!/demo.md
+!/marketmind.py
+!/test_marketmind.py
+!/.github/
+!/.github/workflows/
+!/.github/workflows/test.yml
