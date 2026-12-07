@@ -7,3 +7,6 @@
 !/.github/
 !/.github/workflows/
 !/.github/workflows/test.yml
+!/agents.py
+!/test_agents.py
+!/FRAMEWORK.md
