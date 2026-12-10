@@ -10,3 +10,6 @@
 !/agents.py
 !/test_agents.py
 !/FRAMEWORK.md
+!/committee.py
+!/dashboard.py
+!/test_committee.py
