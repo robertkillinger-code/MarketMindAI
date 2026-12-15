@@ -1,62 +1,81 @@
 # MarketMind AI
 
-**Does an AI review improve a decision?** MarketMind records the proposal before review, the decision after review and the outcome of each. That makes it possible to count both losses avoided and opportunities missed.
+**Can a forecasting model beat the simple assumption that the next closing price will equal today's?**
 
-[Run the experiment](#quick-start) Â· [Inspect the committee](committee.py) Â· [Explore the original workflow](FRAMEWORK.md)
+I built MarketMind to follow that question from raw market observations to a public scorecard. It records each forecast before the outcome is known, waits for the target session to close, and compares the error with a no-change forecast. The paper-trading league asks a separate question about how five AI managers use those forecasts.
 
-## Quick start
+[Live dashboard](https://marketmind-ai-results.pages.dev/) · [Model tests](https://marketmind-ai-results.pages.dev/#tests) · [Forward scorecard](https://marketmind-ai-results.pages.dev/#scorecard) · [Challengers](https://marketmind-ai-results.pages.dev/#challengers) · [Trading league](https://marketmind-ai-results.pages.dev/#league)
 
-Use Python 3.12 in the repository root. The default run needs only the standard library and generates its own fictional data.
+## Try the AI committee
 
-    python committee.py
-    python -m unittest -v
+Run `python committee.py` with Python 3.12, then open `dashboard.html`. The 12-round simulation records both the original proposal and the reviewed decision. You can count losses avoided and opportunities missed. The [committee guide](COMMITTEE.md) covers the optional Ollama comparison with and without agent memory.
 
-Open **dashboard.html** in a browser. The first run simulates 12 rounds. The report compares an index, a quantitative rule, the manager and the reviewed decision. It also shows review rates, agent timings, matched memory trials and individual decisions.
+## What I learned
 
-## How a decision moves through the committee
+One model can earn its place on one ticker and lose it on another. In the historical run through December 14, 2026, Random Forest reduced five-session error for Apple but increased it for Microsoft. That is why MarketMind selects a model separately for every ticker and horizon.
+
+| Five-session historical test | No change | Random Forest | Lower error |
+| --- | ---: | ---: | --- |
+| Apple | 2.730 pp | 2.665 pp | Random Forest |
+| Microsoft | 3.675 pp | 4.093 pp | No change |
+
+These are mean absolute return errors in percentage points across 247 overlapping forecasts per ticker. The observations share trading days. This example describes one historical test and says nothing about trading profits. The live dashboard updates independently.
+
+## How it works
 
 ```mermaid
 flowchart TD
-    A[Quant analyst] --> D[Portfolio manager]
-    B[Fundamental analyst] --> D
-    C[Research analyst] --> D
-    M[(Mature outcomes)] --> D
-    D --> E[Critic and allocation rules]
-    E -->|Pass| F[Simulate proposed stake]
-    E -->|Hold| G[Stay in cash]
-    F --> H[Score after 20 sessions]
-    G --> H
-    H --> M
+    A[Daily closes and volume] --> B[Validate and compute features]
+    B --> C[Weekly model selection]
+    C --> D[Record daily forecasts and ranges]
+    D --> E[Score after the target close]
+    D --> F[Paper trading league]
+    G[Chronos-2 and TimesFM 2.5] --> E
+    E --> H[Public results]
+    F --> H
 ```
 
-The offline roles follow explicit rules, so you can inspect the scoring before adding a language model. The optional Ollama mode sends each role its own prompt and structured inputs. A Python rule holds full-budget allocations and nonpositive forecasts even if the critic passes them.
+The running system uses Python, PostgreSQL, local language models and scheduled jobs on Windows. A static Cloudflare Pages site presents the results. The public code below runs independently of those services.
 
-## Compare local language models
+| Component | Implementation |
+| --- | --- |
+| Research workflow | [Supervisor and four agents](agents.py) with a bounded retry, an audit trail and an abstain decision |
+| Feature engineering | [Rolling features](features.py) with [tests for future data leakage](test_indicators.py) |
+| Model selection | [Time-ordered validation and testing](competition.py) for 5, 20 and 60 sessions |
+| Experiment tracking | [PostgreSQL schema](scorecard.sql) for runs, predictions, outcomes and model metrics |
+| Reporting | [HTML and JavaScript template](dashboard_template.html) used by the public site. The private build inserts validated results at the `__RESULTS__` placeholder before rendering. |
 
-With Ollama running locally, use model names from `ollama list`. Replace either example tag with an installed model. Start small because each round makes ten calls per model.
+## Run the offline demo
 
-    python committee.py --models qwen3.5:9b gemma4:12b --rounds 4 --db comparison.sqlite
+Use Python 3.12 from the repository root. The basic demo and unit tests use only the standard library.
 
-Every model sees the same synthetic facts for a given day. The hash identifies those facts. Each model runs once with its own recent history and once without memory. The manager receives up to three completed outcomes. The first eligible memory comparison is round four. Model outputs can vary even at temperature zero. The critic flags suspected unsupported claims, which require human review.
+```sh
+python agents.py --scenario wave
+python agents.py --scenario trend --json
+python -m unittest -v
+```
 
-SQLite keeps completed trials locally. Reruns reuse them. Choose a fresh database after changing prompts, model versions or evaluation logic. The HTML report is regenerated on each successful run. Neither file belongs in version control.
+The wave example returns **ABSTAIN**. The model has to beat a baseline to justify publishing an estimate. See the [original example](demo.md) and [agent design](FRAMEWORK.md).
 
-## How to interpret the scorecard
+## Run the model competition
 
-- Each round starts with a separate $10,000. The quantitative rule invests the full amount when a simple momentum forecast is positive. The manager may size a smaller position.
-- The simulated entry is the next close. All strategies exit 20 sessions after entry. Uninvested cash earns zero. The simulation omits transaction costs and dividends.
-- Compare reviewed P&L with the manager to measure the combined effect of the critic and rules. Compare reviewed P&L with quant to evaluate the whole process. Different exposure levels can explain differences.
-- A held idea retains its hypothetical P&L so you can inspect what the review prevented. Rounds overlap. Synthetic outcomes cannot establish an investment edge.
+In a fresh virtual environment, install the optional dependencies. The runner generates synthetic sequences and stores the results in memory using SQLite. No account, API key or local database is needed.
 
-## Public demo and local research
+```sh
+python -m pip install -r requirements.txt
+python run_competition.py
+python run_competition.py --full
+```
 
-The public edition uses generated prices, financial indicators and headlines, a Python coordinator and SQLite. The separate local research system uses PostgreSQL, LangGraph, market feeds and filings. This repository excludes operational data, credentials, private prompts, scheduled jobs and brokerage connections.
+The first run checks Ridge against no change. The full run adds Random Forest, XGBoost and an ensemble. It also tests a second synthetic series with missing volume changes. Ticker names in this fixture are labels. The synthetic series cannot reproduce real market results.
 
-## Earlier experiments
+### Reading the results
 
-- Run `python marketmind.py` to compare a five-step trend forecast with an unchanged-price baseline. See [example output](demo.md).
-- Run `python agents.py --scenario trend --json` to inspect the [bounded retry and audit workflow](FRAMEWORK.md).
+- **Selection** uses validation error. The final test period stays separate from that choice.
+- **Forward scoring** keeps the model and estimate that were issued, even after retraining. A pending forecast has no known target close.
+- **Challengers** compare only matched forecasts with the same timing. AI managers trade simulated portfolios with modeled costs.
+- **Uncertainty** is measured by how often closing prices fall inside the displayed bands. An 80% range is a coverage target, not an expected 80% price move.
 
-## Development
+The public repository contains the reproducible research examples and dashboard template. Data feeds, credentials, deployment jobs, private reports and operational databases stay outside this repository. All trading is simulated.
 
-Use short feature branches and pull requests. Add regression tests for changes. Keep generated reports, local databases and credentials outside version control.
+Built by Robert Killinger.
