@@ -1,0 +1,201 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>MarketMind · AI trading research</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f0;color:#122f32;font:16px/1.55 system-ui}header{background:#102f31;color:#fff}main,nav,footer{width:min(1180px,93%);margin:auto}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav{padding:19px 0}nav b{font-size:22px;letter-spacing:-1px}nav b i{font-style:normal;color:#aff293}nav div{display:flex;gap:18px;flex-wrap:wrap}a{color:inherit;text-decoration:none}nav a{font-size:14px;color:#cee3de}nav a.on,nav a:hover{color:#b7f88d;text-decoration:underline;text-underline-offset:7px}small,.tag{font-size:12px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;color:#226b5a}.tag{padding:6px 10px;border-radius:5px;background:#e5f3df;letter-spacing:.65px}header .tag{background:#234b48;color:#c3ffb0}main{padding-top:22px}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,4.6vw,62px);letter-spacing:-2px;line-height:1.07;margin:14px 0 17px}h2{font-size:25px;letter-spacing:-.8px;line-height:1.3;margin-bottom:10px}h3{font-size:18px;letter-spacing:-.4px}p{color:#466266;max-width:78ch;margin:8px 0}button{font:inherit;font-size:14px;font-weight:600;background:#fff;border:1px solid #cfdbd6;border-radius:7px;color:inherit;padding:9px 14px;cursor:pointer}button[aria-pressed=true],button:hover{background:#123a38;color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #e59e52;outline-offset:3px}.card,.hero,.metrics{border-radius:17px;background:#fff;border:1px solid #dce5de;padding:26px;margin-top:18px;min-width:0}.hero{background:#113b3a;color:#fff;display:grid;grid-template-columns:1.5fr 1fr;gap:36px;padding:38px;align-items:center}.hero small,.hero a{color:#bef696}.hero p{color:#d5e6e1}.hero a{display:inline-block;margin-top:10px;font-weight:650}.track{background:#0c2f30;border-radius:12px;padding:23px}.track strong{font-size:32px;display:block;margin-bottom:16px}.track div{display:flex;justify-content:space-between;gap:6px;border-top:1px solid #325957;padding:13px 0;font-size:14px}.track b{color:#b2ef94}.muted,footer{font-size:14px;color:#547074}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.metrics b{display:block;font-size:29px;font-variant-numeric:tabular-nums;letter-spacing:-.9px}.metrics div{padding-left:18px;border-left:2px solid #a0d7bb}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}.thirds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.section{margin:30px 0 18px}.tabs{display:flex;gap:5px;flex-wrap:wrap}.bar{display:grid;grid-template-columns:104px 1fr 64px;align-items:center;gap:12px;margin:18px 0;font-size:14px}.bar i{background:#eaf1ee;border-radius:4px;overflow:hidden}.bar em{height:16px;display:block;background:#528c86;border-radius:4px}.bar:first-child em{background:#1b6d57}.bar b{text-align:right;font-variant-numeric:tabular-nums}.callout{padding:16px;background:#eef5ed;border-radius:10px;margin-top:16px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #e3ebe5;padding:13px 9px}th{font-size:13px;color:#527173}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto}.accent{color:#126655;font-weight:700}.team{border-top:5px solid var(--tone)}.team b{font-size:26px}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:25px 10px}.flow div{background:#ecf4ef;padding:20px;border-radius:12px;position:relative}.flow div:not(:last-child):after{content:'→';position:absolute;right:-26px;top:36%;font-size:22px;color:#19745d}.chart{display:block;width:100%}svg text{font:15px system-ui;fill:#426762}footer{border-top:1px solid #cad9d3;margin-top:32px;padding:20px 0 35px}.title{font-size:clamp(34px,4vw,49px)}.tag.warn{background:#fff0db;color:#794700}.details{padding:16px 0;border-top:1px solid #dce5de}.details summary{font-weight:650;cursor:pointer}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}.legend span{border-bottom:3px solid var(--tone)}@media(max-width:850px){.hero,.grid,.thirds,.flow{grid-template-columns:1fr;gap:0}.flow div{margin-bottom:25px}.flow div:not(:last-child):after{content:'↓';right:50%;top:98%}.metrics{grid-template-columns:1fr 1fr;padding:15px}.metrics b{font-size:23px}.hero,.card{padding:20px}.track{margin-top:18px}.bar{grid-template-columns:82px 1fr 52px;gap:6px}nav div{order:3;gap:13px}nav a{font-size:13px}.metrics div{padding-left:8px}h1{letter-spacing:-1.3px}}
+@media(max-width:540px){.tabs button{padding:8px 6px;font-size:12px}.metrics b{font-size:19px}nav .tag{font-size:10px}nav b{font-size:19px}nav div{gap:10px}.row.muted{font-size:12px}}
+</style></head><body>
+<header><nav><b><i>◩</i> MarketMind</b><div id="nav"></div><span class="tag">Paper trading only</span></nav></header>
+<main><div class="row muted"><span id="asof"></span><span id="fresh" class="tag"></span><span id="phase" class="tag"></span></div><div id="page"></div></main>
+<footer>MarketMind · An independent research project by Robert Killinger. All trades are simulated. Historical tests and forward results are reported separately. No real capital or investment advice.</footer>
+<script>
+const data=__RESULTS__,D=data.tests,H=[5,20,60],dates=Object.keys(data.days).sort(),last=dates.at(-1),N=dates.length;
+const teams=[
+['MM_CLASSIC','Classic','#227567','Core forecast','Uses the 20-session forecast. Classic is the reference manager for judging the value of extra evidence.'],
+['MM_QUANT','Quant','#5367b3','Alternative models','Adds Chronos-2, TimesFM-2.5 and their historical performance. Tests whether a second set of forecasts helps.'],
+['MM_SENTIMENT','Sentiment','#af6b2c','News tone','Adds sentiment from news coverage to the core forecast. Tests whether news improves the timing of decisions.'],
+['MM_FUSION','Fusion','#8a4d82','Combined evidence','Combines forecasts, historical adjustments and sentiment. Tests whether these inputs complement each other.'],
+['MM_ADAPTIVE','Adaptive','#12728a','Feedback loop','Starts with Fusion and adjusts signal weights after at least 30 matched observations, using up to 120 settled decisions.'],
+['BM_SPY','SPY','#626967'],['BM_QQQ','QQQ','#a07c24']];
+const models={baseline:'No change',ridge:'Ridge',forest:'Random forest',xgb:'XGBoost',ensemble:'Ensemble'};
+const pages={home:'Overview',league:'League',teams:'Managers',tests:'Model tests',forward:'Prices & forecasts',challengers:'Challengers',journal:'Decisions',method:'How it works'};
+const el=id=>document.getElementById(id),num=v=>v.toLocaleString('en-US'),pct=v=>(v>0?'+':'')+v.toFixed(2)+'%',err=v=>v==null?'Pending':v.toFixed(2)+' pp';
+const issued=H.reduce((a,h)=>a+D[h].forward.issued,0),settled=H.reduce((a,h)=>a+D[h].forward.settled,0);
+let horizon=20,focus='MM_CLASSIC',day=last;
+const order=h=>Object.keys(models).sort((a,b)=>D[h].models[a][0]-D[h].models[b][0]);
+const leaders=()=>teams.slice(0,5).sort((a,b)=>data.days[last][b[0]][0]-data.days[last][a[0]][0]);
+function table(head,rows){return '<div class="scroll"><table><thead><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function opening(t,d){return '<div class="section"><h1 class="title">'+t+'</h1><p>'+d+'</p></div>'}
+function metric(items){return '<div class="metrics">'+items.map(([k,v])=>'<div><span class="muted">'+k+'</span><b>'+v+'</b></div>').join('')+'</div>'}
+function button(type,value,label,selected){return '<button data-'+type+'="'+value+'" aria-pressed="'+(value===selected)+'">'+label+'</button>'}
+function arena(){
+ const a=D[horizon],sorted=order(horizon),best=sorted.find(k=>k!=='baseline'),m=a.models,delta=m[best][0]-m.baseline[0];
+ return '<section class="card"><div class="row"><h2>Which model missed by less?</h2><div class="tabs">'+H.map(h=>button('h',h,h+' sessions',horizon)).join('')+'</div></div><p class="muted">Historical test · Mean absolute return error in percentage points. Shorter bars are better.</p><div>'+sorted.map(k=>'<div class="bar"><span>'+models[k]+'</span><i><em style="width:'+100*m[k][0]/m[sorted.at(-1)][0]+'%"></em></i><b>'+m[k][0].toFixed(2)+'</b></div>').join('')+'</div><div class="callout"><b>'+models[best]+'</b> had the smallest model error. It '+(Math.abs(delta)<.005?'tied the no-change baseline at this precision.':(delta>0?'trailed':'beat')+' the no-change baseline by '+err(Math.abs(delta))+'.')+'</div><p class="muted">'+num(a.n)+' forecasts per method · '+a.start+' to '+a.end+' (forecast dates).</p></section>'
+}
+function progress(){
+ return '<section class="card"><h2>Forward test</h2><p>Predictions are recorded before the outcome is known. Each is scored once its target close is available.</p>'+H.map(h=>{let f=D[h].forward;return '<div class="row details"><b>'+h+' sessions</b><span>'+f.settled+' / '+f.issued+' scored</span></div>'}).join('')+'<a class="accent" href="#scorecard">See the scorecard →</a></section>'
+}
+function home(){
+ const baseWins=H.filter(h=>order(h)[0]==='baseline').length;
+ return '<div class="hero"><div><small>AI trading league · Research notebook</small><h1>Can five AI managers beat the market?</h1><p>Each manager starts with the same simulated $10,000. The experiment compares their decisions with buying and holding SPY and QQQ.</p><a href="#league">Explore the league →</a></div><div class="track"><small>League status</small><strong>'+(N?'Through '+last:'Awaiting first close')+'</strong>'+ (N?leaders():teams.slice(0,5)).map(t=>'<div>'+t[1]+'<b>'+(N?pct(data.days[last][t[0]][0]):'Unranked')+'</b></div>').join('')+'</div></div>'+metric([['Managers','5'],['Sessions valued',N],['Forecasts issued',num(issued)],['Outcomes scored',num(settled)]])+'<div class="grid">'+arena()+progress()+'</div><section class="card"><small>Historical finding</small><h2>A no-change forecast ranked first or tied in '+baseWins+' of 3 tests.</h2><p>Predicting no change is the simplest benchmark. The trading league asks a separate question. Can the managers use imperfect forecasts to make better portfolio decisions?</p><a class="accent" href="#tests">Examine the tests →</a></section>'
+}
+function chart(){
+ const series=teams.filter(t=>t[0]===focus||t[0].startsWith('BM_')).map(t=>[t,[0,...dates.map(d=>data.days[d][t[0]][0])]]);
+ const values=series.flatMap(s=>s[1]),lo=Math.floor(Math.min(...values)),hi=Math.max(lo+1,Math.ceil(Math.max(...values)));
+ let svg='<svg class="chart" viewBox="0 0 960 290" role="img" aria-label="Cumulative percentage return compared with benchmarks">';
+ for(let i=0;i<5;i++){let y=24+i*53;svg+='<path d="M98 '+y+'H946" stroke="#d8e5e1"/><text x="5" y="'+(y+5)+'">'+pct(hi-i*(hi-lo)/4)+'</text>'}
+ for(let [t,v] of series)svg+='<polyline fill="none" stroke="'+t[2]+'" stroke-width="3" points="'+v.map((x,i)=>(98+848*i/N)+','+(24+212*(hi-x)/(hi-lo))).join(' ')+'"/>';
+ return '<div class="tabs">'+teams.slice(0,5).map(t=>button('team',t[0],t[1],focus)).join('')+'</div>'+svg+'<text x="98" y="270">Start</text><text text-anchor="end" x="946" y="270">'+last+'</text></svg><div class="legend">'+series.map(([t,v])=>'<span style="--tone:'+t[2]+'">'+t[1]+' '+pct(v.at(-1))+'</span>').join('')+'</div>'
+}
+const selection=data.selection,stocks=selection.stocks;
+let ticker='AAPL';
+const names={AAPL:'Apple',AMZN:'Amazon',GOOGL:'Alphabet',MSFT:'Microsoft',NVDA:'Nvidia',KPLT:'Katapult',SPY:'SPY ETF',QQQ:'QQQ ETF'};
+function selectionStatus(){
+ const changes=[];
+ for(const [symbol,series] of Object.entries(stocks))for(const h of H){
+   const r=series[h];
+   if(r.previous&&r.previous!==r.selected)changes.push([symbol,h,models[r.previous],models[r.selected]]);
+ }
+ const next=new Date(localDay+'T00:00:00Z');
+ const delta=(6-next.getUTCDay()+7)%7;
+ next.setUTCDate(next.getUTCDate()+(delta||(timeParts<'07:00'?0:7)));
+ const scheduled=next.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+ return '<section class="card"><h2>Model selection status</h2>'+metric([['Last trained',selection.trained],['Next scheduled · ET',scheduled+' · 7 AM'],['Competitions',selection.runs],['Changed selections',changes.length+' / 24']])+
+ '<p>Training data through '+selection.through+'. MarketMind selects a method for each ticker and forecast horizon every Saturday.</p>'+
+ (changes.length?'<details><summary style="cursor:pointer">See all '+changes.length+' changes since the previous competition</summary>'+table(['Ticker','Sessions','Previous','Selected'],changes)+'</details>':'')+'</section>';
+}
+function byStock(){
+ const r=stocks[ticker][horizon],e=r.errors;
+ const score=x=>x.toFixed(3)+' pp';
+ const best=Object.keys(models).sort((a,b)=>e[a]-e[b])[0];
+ const diff=(a,b)=>a===b?'Reference':score(Math.abs(a-b))+(a<b?' lower':' higher');
+ return '<section class="card"><div class="row"><h2>Forecast accuracy by stock</h2><div class="tabs">'+H.map(h=>button('h',h,h+' sessions',horizon)).join('')+'</div>'+
+ '<p>Historical test results for individual stocks and ETFs. These measure forecast accuracy independently of the managers’ holdings and returns.</p>'+
+ '<label>Choose a ticker <select id="ticker">'+Object.keys(stocks).map(k=>'<option value="'+k+'" '+(ticker===k?'selected':'')+'>'+k+' · '+names[k]+'</option>').join('')+'</select></label>'+
+ '<p class="callout"><b>'+ticker+' · '+horizon+' sessions</b> &nbsp; '+models[best]+' had the lowest average error ('+score(e[best])+') across '+num(r.n)+' historical forecasts. '+(best==='baseline'?'None of the trained methods beat a prediction of no change.':'Its error was '+score(e.baseline-e[best])+' lower than predicting no change.')+'</p>'+
+ table(['Method','Average error','Error vs. no change'],Object.keys(models).sort((a,b)=>e[a]-e[b]).map(k=>[models[k]+(k===r.selected?' <strong>· Selected</strong>':''),score(e[k]),diff(e[k],e.baseline)]))+
+ '<p class="muted">Lower is better. Error is the average absolute difference between the predicted and actual return, in percentage points (pp). MarketMind chose the selected method on earlier validation data, so another method can win this later test.</p>'+
+ '<h2>Compare all tickers · '+horizon+' sessions</h2>'+table(['Ticker','Selected method','Selected error','No change','Error vs. no change'],Object.entries(stocks).map(([k,v])=>{const a=v[horizon],x=a.errors[a.selected],y=a.errors.baseline;return [k,models[a.selected],score(x),score(y),diff(x,y)]}))+'</section>';
+}
+function league(){
+ return '<a href="#forward">View stock prices, forecast ranges and headline sentiment →</a>'+opening('AI trading league','Five managers compete under the same paper-trading rules. Cumulative return includes modeled trading fees. The two benchmark accounts buy and hold.')+metric([['Starting balance','$10,000'],['Managers','5'],['Benchmarks','2'],['Sessions valued',N]])+'<section class="card"><h2>'+(N?'Standings through '+last:'Preseason · No rankings yet')+'</h2>'+
+ table(['Participant','Role','Return','Vs. SPY','Drawdown'],[...(N?leaders():teams.slice(0,5)),...teams.slice(5)].map(t=>{let v=N?data.days[last][t[0]]:null;return [t[1],t[3]||'Benchmark',v?pct(v[0]):'Pending',v?(v[0]-data.days[last].BM_SPY[0]).toFixed(2)+' pp':'—',v?pct(v[1]):'—']}))+
+ (N?'<h2 class="section">Cumulative return</h2>'+chart():'<p class="callout">The first performance chart will appear once all seven accounts have a completed valuation for the same session.</p>')+'</section><p class="muted">Drawdown measures the decline from each account’s high. The SPY comparison is in percentage points (pp).</p>'+byStock()+selectionStatus()+'<p><a href="#tests">Explore overall model tests</a></p>'
+}
+function managers(){
+ return opening('Meet the managers','Five local Qwen decision calls use different sets of evidence. Every proposed position passes through the same eligibility and size checks.')+'<div class="thirds">'+teams.slice(0,5).map((t,i)=>'<section class="card team" style="--tone:'+t[2]+'"><small>0'+(i+1)+' · '+t[3]+'</small><h2>'+t[1]+'</h2><p>'+t[4]+'</p><b>'+(N?pct(data.days[last][t[0]][0]):'Unranked')+'</b><p class="muted">'+(N?'Cumulative return':'Waiting for the first valuation')+'</p></section>').join('')+'<section class="card"><small>Reference portfolios</small><h2>SPY and QQQ</h2><p>These accounts hold a single fund. Comparing each manager with both benchmarks helps separate its decisions from broad market moves.</p><a href="#league" class="accent">Compare returns →</a></section></div>'
+}
+function tests(){
+ const a=D[horizon],m=a.models;
+ return opening('The model arena','How much do trained models improve on a forecast of zero return? This held-out historical test compares four methods across eight instruments. The results measure forecast error, not trading gains.')+selectionStatus()+byStock()+arena()+'<section class="card"><h2>'+horizon+' sessions · Model results</h2>'+table(['Method','Mean absolute error','Error vs. flat','Instruments beating flat'],order(horizon).map(k=>[models[k],err(m[k][0]),k==='baseline'?'Reference':(m[k][0]-m.baseline[0]).toFixed(2)+' pp',k==='baseline'?'—':m[k][1]+' / 8']))+'<p class="muted">Positive differences mean larger errors. The average weights each prediction equally. Instrument wins compare each method’s average error with the flat forecast on that instrument.</p></section>'
+}
+let band=80;
+const usd=x=>'$'+x.toFixed(2);
+function pricesPanel(){
+ const a=data.prices[ticker],base=a[5].close,rows=H.map(h=>a[h]);
+ const span=Math.max(...rows.flatMap(r=>(band?r.bands[band]:[r.estimate]).map(v=>Math.abs(v-base))),base*.01)*1.12;
+ const x=[92,213,411,710],y=v=>150-110*(v-base)/span;
+ function area(l,color){
+  const points=[x[0]+',150',...rows.map((r,i)=>x[i+1]+','+y(r.bands[l][1])),...rows.map((r,i)=>x[i+1]+','+y(r.bands[l][0])).reverse()];
+  return '<polygon fill="'+color+'" points="'+points.join(' ')+'"/>';
+ }
+ let svg='<svg role="img" aria-label="'+ticker+' price estimates in dollars, with values in the table below" viewBox="0 0 780 308" style="width:100%;min-width:510px;font:15px system-ui;fill:#163e40">';
+ if(band===95)svg+=area(95,'#dfebf3');
+ if(band)svg+=area(80,'#a7d6d1');
+ for(const i of [-1,-.5,0,.5,1]){
+  const v=base+i*span;
+  if(v>=0)svg+='<path d="M86 '+y(v)+' H750" stroke="#506667" opacity=".2"/><text x="78" text-anchor="end" y="'+(y(v)+5)+'">'+usd(v)+'</text>';
+ }
+ const values=[base,...rows.map(r=>r.estimate)];
+ svg+='<polyline stroke="#08675e" stroke-width="3" stroke-dasharray="6 4" fill="none" points="'+values.map((v,i)=>x[i]+','+y(v)).join(' ')+'"/>';
+ values.forEach((v,i)=>svg+='<circle fill="#094f49" cx="'+x[i]+'" cy="'+y(v)+'" r="5"/><text text-anchor="middle" x="'+x[i]+'" y="'+(y(v)-12)+'">'+usd(v)+'</text><text x="'+x[i]+'" y="296" text-anchor="middle">'+(i?'+'+H[i-1]+' sessions':'Close')+'</text>');
+ const range=(r,l)=>r.bands[l].map(usd).join(' – ');
+ const hist=(r,l)=>r.history?.[l]?r.history[l][1].toFixed(1)+'% of '+r.history[l][0]:'Pending';
+ return '<section class="card"><div class="row"><h2>'+ticker+' price outlook</h2><select aria-label="Stock or ETF" id="ticker">'+Object.keys(stocks).map(k=>'<option value="'+k+'" '+(ticker===k?'selected':'')+'>'+k+' · '+names[k]+'</option>').join('')+'</select></div>'+
+ '<p>Closing price on '+D[5].forward.latest+' &nbsp; <b>'+usd(base)+'</b></p><div class="tabs">'+[0,80,95].map((l,i)=>button('band',l,['Estimate only','80% band','80% + 95%'][i],band)).join('')+'</div><div class="scroll">'+svg+'</svg></div>'+
+ '<p class="muted">Dots show issued estimates. Connecting lines are illustrative. '+(band?'Teal shows the 80% range. ':'')+(band===95?'Pale blue adds the 95% range.':'')+'</p>'+
+ table(['Sessions','Target date','Estimate','Return','80% range','95% range','Issued model'],H.map(h=>[h,data.targets[h]||'Pending',usd(a[h].estimate),pct(100*(a[h].estimate/base-1)),range(a[h],80),range(a[h],95),models[a[h].model]]))+
+ '<p class="callout"><b>Why so wide?</b> The 80% band aims to contain 8 in 10 closing prices on the target date. More time and higher volatility generally widen the range. The estimate alone hides that uncertainty.</p>'+
+ '<details><summary style="cursor:pointer">How often did '+ticker+' land inside the bands?</summary><p>Historical tests of the latest model selection. The model used when the forecast was issued may differ. Overlapping test periods share trading days.</p>'+table(['Sessions','Selected model','Inside 80%','Inside 95%'],H.map(h=>[h,models[stocks[ticker][h].selected],hist(a[h],80),hist(a[h],95)]))+'</details></section>';
+}
+function comparePrices(){
+ const keys=Object.keys(stocks),news=data.news;
+ const bar=(v,scale,label)=>v==null?'Pending':'<div style="min-width:115px">'+label+'<div style="position:relative;height:7px;background:linear-gradient(90deg,#edf2ef 49.6%,#657976 50%,#edf2ef 50.4%)"><div style="position:absolute;height:7px;background:'+(v<0?'#bd582b':'#147969')+';'+(v<0?'right':'left')+':50%;width:'+Math.abs(v)*49/scale+'%"></div></div></div>';
+ const rows=keys.map(k=>{let r=data.prices[k][horizon];return [k,r.close,r.estimate,100*(r.estimate/r.close-1),r.alt['Chronos-2'],r.alt['TimesFM-2.5']]});
+ const scale=Math.max(.01,...rows.flatMap(r=>r.slice(3).map(v=>Math.abs(v||0))));
+ return '<section class="card"><div class="row"><h2>Projected returns</h2><div class="tabs">'+H.map(h=>button('h',h,h+' sessions',horizon)).join('')+'</div></div><p>Each model uses the '+D[5].forward.latest+' close as its starting point. Bars extend left for losses and right for gains.</p>'+
+ table(['Ticker','Close','Estimate','MarketMind','Chronos-2','TimesFM 2.5'],rows.map(([k,c,m,...v])=>[k,usd(c),usd(m),...v.map(z=>bar(z,scale,z==null?'':pct(z)))]))+'</section>'+
+ '<section class="card"><h2>Headline sentiment</h2>'+(Object.keys(news).length?'<p>'+Object.values(news)[0][0]+' · Average positive probability minus negative probability, from −1 to +1. Small samples can change quickly.</p>'+table(['Ticker','Headlines','Sentiment'],keys.sort((a,b)=>(news[b]?.[2]??-2)-(news[a]?.[2]??-2)).map(k=>[k,news[k]?.[1]??0,news[k]?bar(news[k][2],1,news[k][2].toFixed(3)):'Pending'])):'No sample available.')+'</section>';
+}
+function forward(){
+ return '<p><a href="#scorecard">See the scorecard &rarr;</a> &nbsp; <a href="#challengers">Compare challengers &rarr;</a></p>'+pricesPanel()+comparePrices()+progress()
+}
+function scorecard(){
+ return opening('Forward forecast scorecard','These forecasts were issued as the experiment ran. No result is scored before its target trading session closes.')+metric([['Issued',issued],['Scored',settled],['Pending',issued-settled],['Latest origin',D[5].forward.latest]])+'<section class="card"><h2>Scored outcomes</h2>'+table(['Horizon','Scored / issued','Model error','Flat error','Direction correct'],H.map(h=>{let f=D[h].forward;return [h+' sessions',f.settled+' / '+f.issued,err(f.error),err(f.flat),f.eligible?f.hits+' / '+f.eligible:'—']}))+'<p>Errors are in percentage points. The direction test excludes flat predictions and unchanged closes. Results across horizons can overlap.</p></section><section class="card"><div class="row"><h2>Results by ticker</h2><div class="tabs">'+H.map(h=>button('h',h,h+' sessions',horizon)).join('')+'</div></div>'+table(['Ticker','Scored / issued','Average error','No-change error'],data.scores.filter(r=>r[1]===horizon).map(([s,h,n,k,e,b])=>[s,k+' / '+n,err(e),err(b)]))+'<p>Lower error is better. Pending means the target closing price is still outstanding.</p><a href="#forward">Prices &amp; forecasts</a> &nbsp; <a href="#challengers">Compare challengers &rarr;</a></section>'
+}
+function journal(){
+ return opening('Decision journal','Only settled paper decisions appear here. Target means an approved position, hold keeps the existing allocation and cash exits it. The journal omits individual securities and private model text.')+
+ (N?'<section class="card"><label>Session <select id="day">'+[...dates].reverse().map(d=>'<option '+(d===day?'selected':'')+'>'+d+'</option>').join('')+'</select></label>'+table(['Manager','Decision','Cumulative return through close'],teams.slice(0,5).map(t=>[t[1],data.days[day][t[0]][2],pct(data.days[day][t[0]][0])]))+'<p class="muted">Cumulative return includes earlier decisions. It does not isolate the effect of this one action.</p></section>':'<section class="card"><h2>No settled decisions yet</h2><p>'+data.frozen+' frozen rounds · 0 valued sessions. A frozen decision is recorded before the simulation scores the outcome.</p><a class="accent" href="#teams">Review each manager’s approach →</a></section>')
+}
+function method(){
+ const lane=rows=>'<div class="flow">'+rows.map(t=>'<div><small>'+t[0]+'</small><h3>'+t[1]+'</h3><p>'+t[2]+'</p></div>').join('')+'</div>';
+ return opening('Inside MarketMind','Robert Killinger built MarketMind to test whether additional information improves forecasts and decisions. The project combines data engineering, machine learning and local AI.')+
+ '<section class="card"><h2>From evidence to outcome</h2>'+lane([['01 / Data','Market history','Daily observations become model inputs.'],['02 / Forecast','Model comparison','Test errors against a no-change forecast.'],['03 / Record','Forward estimates','Store estimates before the target session.']])+lane([['04 / Research','Alternative signals','Combine forecast evidence with news sentiment.'],['05 / Decide','Five managers','Filter evidence by role and review targets.'],['06 / Settle','Score at close','Update the ledger and compare benchmarks.']])+'</section><section class="card"><h2>Research notes</h2>'+
+ [['How are trades simulated?','The simulation uses fractional shares at the next eligible open and charges 0.05% per side. Dividends, bid–ask spreads, slippage and volume limits are omitted. No brokerage orders are submitted.'],['What counts as evidence?','Historical test periods grade model accuracy. Forward tests check forecasts issued before outcomes. League results measure simulated portfolio returns. These are three distinct experiments. Overlapping sessions are not independent trials.'],['How does the technology fit together?','Python and PostgreSQL manage the research data. dbt checks the returns model. Ridge regression, random forests, XGBoost and their ensemble compete against the baseline. Chronos-2 and TimesFM-2.5 provide challenger signals. Ollama runs the Qwen managers.'],['When do results change?','Each refresh checks for completed outcomes. Weekends, market holidays and pending valuations can leave the numbers unchanged. The check time at the top is distinct from the last forecast date.']].map(t=>'<details class="details"><summary>'+t[0]+'</summary><p>'+t[1]+'</p></details>').join('')+'</section>'
+}
+const rivals=['Chronos-2','TimesFM-2.5'];
+const initialFilters={s:'All',h:'All',c:data.challengers.some(r=>r.c==='early')?'early':'late',m:'All'};
+let filters={...initialFilters};
+function challengerScore(g){
+ const done=g.filter(r=>r.y!=null),pairs=done.filter(r=>r.paired),calls=done.filter(r=>r.p!==r.x&&r.y!==r.x);
+ const avg=(a,fn)=>a.length?a.reduce((v,r)=>v+fn(r),0)/a.length:null;
+ const loss=(r,key)=>100*Math.abs(r[key]-r.y)/r.x;
+ const base=avg(pairs,r=>loss(r,'b')),gain=base?100*(1-avg(pairs,r=>loss(r,'p'))/base):null;
+ const hits=calls.filter(r=>(r.p-r.x)*(r.y-r.x)>0).length;
+ return [g[0].m,g[0].h,g.length,done.length,err(avg(done,r=>loss(r,'p'))),err(avg(done,r=>100*(r.p-r.y)/r.x)),calls.length?hits+' / '+calls.length:'—',pairs.length?err(base)+' ('+pairs.length+')':'Pending',gain==null?'—':pct(gain),gain==null?'Pending':Math.abs(gain)<.005?'Tied':gain>0?'Ahead':'Behind'];
+}
+function challengers(){
+ const controls=[['s','Ticker',['All',...Object.keys(stocks)]],['h','Sessions',['All','5','20','60']],['c','Timing',['early','late']],['m','Model',['All',...rivals]]].map(([key,label,opts])=>'<label>'+label+' <select data-filter="'+key+'">'+opts.map(v=>'<option value="'+v+'" '+(filters[key]===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label>').join('');
+ const rows=data.challengers.filter(r=>Object.entries(filters).every(([k,v])=>v==='All'||String(r[k])===v));
+ const latest=rows[0]?.o, recent=rows.filter(r=>r.o===latest),done=rows.filter(r=>r.y!=null).length;
+ const hs=H.filter(h=>filters.h==='All'||String(h)===filters.h),ms=rivals.filter(m=>filters.m==='All'||filters.m===m);
+ const expected=(filters.s==='All'?8:1)*hs.length*ms.length;
+ let out=opening('Model challengers','How do Chronos-2 and TimesFM 2.5 compare with the model MarketMind used when each forecast was issued?')+
+ '<section class="card"><div class="row">'+controls+'<button data-reset="yes">Reset filters</button></div><p class="muted">Late forecasts were issued at or after 9:30 AM Eastern on the next weekday. Early and late results are tracked separately.</p><a href="#scorecard">MarketMind scorecard &rarr;</a></section>';
+ if(!rows.length)return out+'<p class="callout">No forecasts available for these filters.</p>';
+ const scores=[];
+ for(const m of ms)for(const h of hs){const g=rows.filter(r=>r.m===m&&r.h===h);if(g.length)scores.push(challengerScore(g))}
+ const move=r=>100*(r.p/r.x-1),scale=Math.max(.01,...recent.map(r=>Math.abs(move(r))));
+ const colors=['#00796b','#6157b0'];
+ function cell(s,h){return ms.map(m=>{
+  const r=recent.find(r=>r.s===s&&r.h===h&&r.m===m);
+  if(!r)return '<div>—</div>';
+  const v=move(r),w=49*Math.abs(v)/scale;
+  return '<div style="display:flex;align-items:center;gap:8px;min-width:190px" title="'+m+'"><span style="flex:1;position:relative;height:14px;background:linear-gradient(90deg,transparent 49.5%,#829795 50%,transparent 50.5%)"><span style="position:absolute;top:3px;height:8px;border-radius:3px;background:'+colors[rivals.indexOf(m)]+';left:'+(v<0?50-w:50)+'%;width:'+w+'%"></span></span><span style="width:78px;text-align:right">'+pct(v)+'</span></div>';
+ }).join('')}
+ out+=metric([['Latest origin',latest],['Latest coverage',recent.length+' / '+expected],['Awaiting outcome',rows.length-done],['Settled',done]])+
+ '<section class="card"><h2>Projected returns</h2><p>'+latest+' &nbsp; '+ms.map(m=>'<b style="color:'+colors[rivals.indexOf(m)]+'">● '+m+'</b>').join(' &nbsp; ')+' · Center line means no change.</p>'+table(['Ticker',...hs.map(h=>h+' sessions')],[...new Set(recent.map(r=>r.s))].map(s=>[s,...hs.map(h=>cell(s,h))]))+'</section>'+
+ '<section class="card"><h2>MarketMind vs. challengers</h2>'+table(['Model','Sessions','Issued','Settled','MAE','Bias','Direction','MarketMind MAE (n)','Error reduction','Standing'],scores)+
+ '<p>'+(done?'':'Scores appear when target closes are recorded. ')+'Mean absolute error (MAE) and bias use return percentage points. Positive bias means forecasts ran high. Direction excludes flat predictions and outcomes. Error reduction compares only matching dates, tickers, horizons and timing groups. Positive means the challenger had lower error. Overlapping forecasts share trading days.</p></section>'+
+ '<section class="card"><h2>Forecast history</h2><p>Prices in USD. Error equals the projected price minus the actual close.</p><div style="max-height:520px;overflow:auto">'+table(['Origin','Ticker','Sessions','Challenger','Projected','Return','MarketMind','Issued model','Target','Actual','Error','Issued UTC'],rows.map(r=>[r.o,r.s,r.h,r.m,usd(r.p),pct(move(r)),usd(r.b),models[r.model],r.t||'Pending',r.y==null?'—':usd(r.y),r.y==null?'—':(r.p-r.y).toFixed(2),r.issued]))+'</div></section>';
+ return out;
+}
+function render(){
+ const id=location.hash==='#scorecard'?'scorecard':Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home';
+ el('nav').innerHTML=Object.entries(pages).map(([k,v])=>'<a class="'+(k===id?'on':'')+'" href="#'+k+'">'+v+'</a>').join('');
+ el('page').innerHTML=({home,league,teams:managers,tests,forward,scorecard,challengers,journal,method})[id]();
+ if(el('ticker'))el('ticker').onchange=()=>{ticker=el('ticker').value;render();el('ticker').focus({preventScroll:true})};
+ if(el('day'))el('day').onchange=()=>{day=el('day').value;render()};
+}
+el('page').onchange=e=>{const k=e.target.dataset.filter;if(k){filters[k]=e.target.value;render();el('page').querySelector('[data-filter="'+k+'"]').focus({preventScroll:true})}};
+el('page').onclick=e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.reset)filters={...initialFilters};if(b.dataset.band)band=+b.dataset.band;if(b.dataset.h)horizon=+b.dataset.h;if(b.dataset.team)focus=b.dataset.team;render();el('page').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
+const localDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const timeParts=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+const older=localDay>data.checked.slice(0,10);
+const missed=older&&(Date.parse(localDay)-Date.parse(data.checked.slice(0,10))>86400000||timeParts>='12:05');
+el('fresh').textContent=older?(missed?'Update unavailable · Last verified '+data.checked.slice(0,10):timeParts>='09:21'?'Delayed · Previous edition':timeParts>='09:16'?'Refresh window':'Previous edition'):(data.market||'Verified')+' · '+data.checked.slice(0,10);
+if(older)el('fresh').classList.add('warn');
+el('asof').textContent='Results checked '+data.checked+'  ·  Forecasts through '+D[5].forward.latest;
+el('phase').textContent=N?N+' valued sessions':'Preseason · No settled rounds';
+onhashchange=()=>{render();window.scrollTo(0,0)};render();
+</script></body></html>
