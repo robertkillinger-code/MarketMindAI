@@ -6,6 +6,25 @@ I built MarketMind to follow that question from raw market observations to a pub
 
 [Live dashboard](https://marketmind-ai-results.pages.dev/) · [Model tests](https://marketmind-ai-results.pages.dev/#tests) · [Forward scorecard](https://marketmind-ai-results.pages.dev/#scorecard) · [Challengers](https://marketmind-ai-results.pages.dev/#challengers) · [Trading league](https://marketmind-ai-results.pages.dev/#league)
 
+## Autonomous research and model governance · v0.7.0
+
+I’m Robert Killinger, an Atlanta-based analytics leader. I designed MarketMind to answer a practical question. What evidence should a team demand before replacing a model, and how can it reverse that decision?
+
+[Walk through the Research Lab](https://marketmind-ai-results.pages.dev/#lab) · [Architecture and controls](GOVERNANCE.md) · [Release history](https://marketmind-ai-results.pages.dev/#releases)
+
+The deployed research system combines Python, PostgreSQL, local AI agents and scheduled jobs. It can test up to 25 hypotheses and 100 configurations per night across six signal families. These are capacity limits. Live results belong on the [forward scorecard](https://marketmind-ai-results.pages.dev/#scorecard).
+
+### Run a promotion and rollback rehearsal
+
+With Python 3.12, run these commands from the repository root. They use synthetic returns and the standard library. No credentials, market feed or model download are needed.
+
+```sh
+python governance_demo.py
+python -m unittest test_governance_demo
+```
+
+Change the forecast errors in [the example](governance_demo.py) to see why an impressive backtest can still fail. This public repository contains runnable demonstrations. The hosted system’s operational data, credentials and production jobs stay private.
+
 ## Try the AI committee
 
 Run `python committee.py` with Python 3.12, then open `dashboard.html`. The 12-round simulation records both the original proposal and the reviewed decision. You can count losses avoided and opportunities missed. The [committee guide](COMMITTEE.md) covers the optional Ollama comparison with and without agent memory.

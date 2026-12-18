@@ -13,3 +13,6 @@
 !/committee.py
 !/dashboard.py
 !/test_committee.py
+!/GOVERNANCE.md
+!/governance_demo.py
+!/test_governance_demo.py
