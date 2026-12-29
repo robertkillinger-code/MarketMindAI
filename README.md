@@ -1,18 +1,36 @@
 # MarketMind AI
 
-**Can a forecasting model beat the simple assumption that the next closing price will equal today's?**
+**How do you know whether a forecast deserves credit?**
 
-I built MarketMind to follow that question from raw market observations to a public scorecard. It records each forecast before the outcome is known, waits for the target session to close, and compares the error with a no-change forecast. The paper-trading league asks a separate question about how five AI managers use those forecasts.
+I’m Robert Killinger, an Atlanta-based analytics leader. I built MarketMind to follow a forecast from the data available when it was issued to the day its outcome can be checked. The platform brings together data engineering, local AI research, model evaluation and human review. Five simulated portfolio managers explore a separate question about how to act on those forecasts.
 
-[Live dashboard](https://marketmind-ai-results.pages.dev/) · [Model tests](https://marketmind-ai-results.pages.dev/#tests) · [Forward scorecard](https://marketmind-ai-results.pages.dev/#scorecard) · [Challengers](https://marketmind-ai-results.pages.dev/#challengers) · [Trading league](https://marketmind-ai-results.pages.dev/#league)
+[Live dashboard](https://marketmind-ai-results.pages.dev/) · [Forward scorecard](https://marketmind-ai-results.pages.dev/#scorecard) · [Research Lab](https://marketmind-ai-results.pages.dev/#lab) · [Challengers](https://marketmind-ai-results.pages.dev/#challengers) · [Trading league](https://marketmind-ai-results.pages.dev/#league)
 
-## Autonomous research and model governance · v0.7.0
+## v0.8.0 · Research intelligence and forecast reliability
 
-I’m Robert Killinger, an Atlanta-based analytics leader. I designed MarketMind to answer a practical question. What evidence should a team demand before replacing a model, and how can it reverse that decision?
+Two scorecards can show identical totals even when one contains a duplicate forecast and a result recorded too early. Try the [ledger audit](ledger_demo.py) with Python 3.12. It runs offline using only the standard library.
 
-[Walk through the Research Lab](https://marketmind-ai-results.pages.dev/#lab) · [Architecture and controls](GOVERNANCE.md) · [Release history](https://marketmind-ai-results.pages.dev/#releases)
+```sh
+python ledger_demo.py
+python -m unittest -v
+```
 
-The deployed research system combines Python, PostgreSQL, local AI agents and scheduled jobs. It can test up to 25 hypotheses and 100 configurations per night across six signal families. These are capacity limits. Live results belong on the [forward scorecard](https://marketmind-ai-results.pages.dev/#scorecard).
+The first ledger passes. The second prints **REVIEW** and identifies both problems. Now change the first estimate from 10250 to 12000 cents. The original ledger still passes. The forecast got worse, but its record is still valid. To evaluate accuracy, compare its error with the error from predicting an unchanged price.
+
+[Architecture and research workflow](RESEARCH.md) · [Release notes and roadmap](RELEASES.md) · [Model governance](GOVERNANCE.md)
+
+## Inside the Decision Center
+
+A reviewer can inspect a miss, ask for another test or record a decision. Here a five-session forecast missed by 4.2 percentage points. One useful follow-up is to check whether the same model consistently loses to the unchanged-price baseline on comparable forecasts.
+
+![Decision Center showing a fictional forecast miss and review options](review.png)
+
+*Offline rendering of the private React component with synthetic records and presentation styling. The public repository contains demonstrations. Production jobs, operational data and model settings stay private.*
+
+## Rehearse model governance
+
+The [governance walkthrough](GOVERNANCE.md) explains how research candidates move into evaluation and how a promotion can be reversed.
+
 
 ### Run a promotion and rollback rehearsal
 
